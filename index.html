@@ -53,6 +53,8 @@
   .hero { padding: 72px 0 48px; }
   .hero h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
   .hero p.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
+  .hero p.lead { margin-bottom: 14px; }
+  .lead-list { font-size: 1.1rem; color: var(--muted); margin: 0 0 14px; padding-left: 1.3em; max-width: 34em; }
   .contact-line { margin: 0; font-weight: 600; }
   .btns { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
@@ -79,6 +81,20 @@
   .card h3 a:hover { color: var(--accent); text-decoration: underline; }
   .card.pinned { border: 1px solid var(--accent); }
   .pin { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+  details.history { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+  details.history summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--accent); list-style: none; }
+  details.history summary::-webkit-details-marker { display: none; }
+  details.history summary::after { content: " \25BE"; }
+  details.history[open] summary::after { content: " \25B4"; }
+  details.history .less { display: none; }
+  details.history[open] .more { display: none; }
+  details.history[open] .less { display: inline; }
+  .iters { list-style: none; margin: 10px 0 0; padding: 0; }
+  .iters li { padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 0.9rem; }
+  .iters li:last-child { border-bottom: none; }
+  .iters .when { font-weight: 600; }
+  .iters .note { color: var(--muted); display: block; margin: 2px 0 4px; }
+  .iters .links a { margin-right: 14px; font-size: 0.85rem; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
   .tag { font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 
@@ -109,7 +125,14 @@
 
     <div class="hero">
       <h1>Portfolio management and equity research.</h1>
-      <p class="lead">I'm a finance student at LIU Post building toward a career in portfolio management. This site brings together my work in equity research, portfolio construction and related projects. Each project includes the full report, the Python code I use to gather and organise the data, and a modifications log that tracks what I've changed, the challenges I've worked through, and how I plan to refine my process.</p>
+      <p class="lead">I'm a finance student at LIU Post building toward a career in portfolio management. This site collects my work in equity research and portfolio management. Each project includes:</p>
+      <ul class="lead-list">
+        <li>The full equity research report</li>
+        <li>The Python code behind it</li>
+        <li>A log of changes to my method and code, the challenges I hit, and what I plan to improve</li>
+      </ul>
+      <p class="lead">All three are updated as the project develops.</p>
+      <p class="lead">I'm still learning Python, and every line of code here is my own. I use AI to help me understand where my code falls short, but never to write it, because the point is to learn.</p>
       <p class="lead">I welcome any feedback. Feel free to reach out by <a href="mailto:tom-winn@outlook.com">email</a> or on <a href="https://www.linkedin.com/in/tom-winn1/">LinkedIn</a>.</p>
       <p class="contact-line"><a href="mailto:tom-winn@outlook.com">tom-winn@outlook.com</a> &middot; <a href="https://www.linkedin.com/in/tom-winn1/">linkedin.com/in/tom-winn1</a></p>
     </div>
@@ -134,6 +157,27 @@
             <a class="btn ghost small" href="https://github.com/YOUR-USERNAME/YOUR-PORTFOLIO-REPO">View code</a>
             <a class="btn ghost small" href="portfolio/changes.html">Changes &amp; challenges</a>
           </div>
+          <details class="history">
+            <summary><span class="more">See more</span><span class="less">See less</span></summary>
+            <!-- One <li> per portfolio update, newest first. -->
+            <ul class="iters">
+              <li>
+                <span class="when">[Dec 2026]</span> &middot; [Q4 rebalance]
+                <span class="note">[What changed: e.g. trimmed tech from 30% to 25%, added short-duration bonds.]</span>
+                <span class="links"><a href="portfolio/2026-12/report.pdf">Report</a><a href="portfolio/2026-12/code">Code</a><a href="portfolio/2026-12/changes.html">Changes</a></span>
+              </li>
+              <li>
+                <span class="when">[Sep 2026]</span> &middot; [Q3 rebalance]
+                <span class="note">[What changed and why.]</span>
+                <span class="links"><a href="portfolio/2026-09/report.pdf">Report</a><a href="portfolio/2026-09/code">Code</a><a href="portfolio/2026-09/changes.html">Changes</a></span>
+              </li>
+              <li>
+                <span class="when">[Jun 2026]</span> &middot; [Portfolio launched]
+                <span class="note">[Initial objective, benchmark and allocation.]</span>
+                <span class="links"><a href="portfolio/2026-06/report.pdf">Report</a><a href="portfolio/2026-06/code">Code</a><a href="portfolio/2026-06/changes.html">Changes</a></span>
+              </li>
+            </ul>
+          </details>
         </article>
         <!-- END PINNED -->
 
@@ -142,7 +186,7 @@
 
     <section id="research">
       <h2>Equity research coverage</h2>
-      <p class="meta" style="margin-top:-8px">Sorted by most recently updated. Click a company to see every report I've published on it.</p>
+      <p class="meta" style="margin-top:-8px">Sorted by most recently updated. Press "See more" on any company to see every report I've published on it.</p>
       <div class="cards">
 
         <!-- COPY THIS BLOCK FOR EACH COMPANY. Keep the most recently updated at the top. -->
@@ -160,6 +204,27 @@
             <a class="btn ghost small" href="https://github.com/YOUR-USERNAME/YOUR-REPO">View code</a>
             <a class="btn ghost small" href="coverage/TICKER1/changes.html">Changes &amp; challenges</a>
           </div>
+          <details class="history">
+            <summary><span class="more">See more</span><span class="less">See less</span></summary>
+            <!-- One <li> per report on this company, newest first. -->
+            <ul class="iters">
+              <li>
+                <span class="when">[Dec 2026]</span> &middot; [Update: Raised to Buy]
+                <span class="note">[What changed in my view and why.]</span>
+                <span class="links"><a href="coverage/TICKER1/2026-12/report.pdf">Report</a><a href="coverage/TICKER1/2026-12/code">Code</a><a href="coverage/TICKER1/2026-12/changes.html">Changes</a></span>
+              </li>
+              <li>
+                <span class="when">[Aug 2026]</span> &middot; [Earnings update]
+                <span class="note">[What changed in my view and why.]</span>
+                <span class="links"><a href="coverage/TICKER1/2026-08/report.pdf">Report</a><a href="coverage/TICKER1/2026-08/code">Code</a><a href="coverage/TICKER1/2026-08/changes.html">Changes</a></span>
+              </li>
+              <li>
+                <span class="when">[Apr 2026]</span> &middot; [Initiation: Hold]
+                <span class="note">[Initial thesis in one line.]</span>
+                <span class="links"><a href="coverage/TICKER1/2026-04/report.pdf">Report</a><a href="coverage/TICKER1/2026-04/code">Code</a><a href="coverage/TICKER1/2026-04/changes.html">Changes</a></span>
+              </li>
+            </ul>
+          </details>
         </article>
         <!-- END BLOCK -->
 
@@ -172,6 +237,22 @@
             <a class="btn ghost small" href="https://github.com/YOUR-USERNAME/YOUR-REPO-2">View code</a>
             <a class="btn ghost small" href="coverage/TICKER2/changes.html">Changes &amp; challenges</a>
           </div>
+          <details class="history">
+            <summary><span class="more">See more</span><span class="less">See less</span></summary>
+            <!-- One <li> per report on this company, newest first. -->
+            <ul class="iters">
+              <li>
+                <span class="when">[Mon Year]</span> &middot; [Update]
+                <span class="note">[What changed in my view and why.]</span>
+                <span class="links"><a href="coverage/TICKER2/YYYY-MM/report.pdf">Report</a><a href="coverage/TICKER2/YYYY-MM/code">Code</a><a href="coverage/TICKER2/YYYY-MM/changes.html">Changes</a></span>
+              </li>
+              <li>
+                <span class="when">[Mon Year]</span> &middot; [Initiation]
+                <span class="note">[Initial thesis in one line.]</span>
+                <span class="links"><a href="coverage/TICKER2/YYYY-MM/report.pdf">Report</a><a href="coverage/TICKER2/YYYY-MM/code">Code</a><a href="coverage/TICKER2/YYYY-MM/changes.html">Changes</a></span>
+              </li>
+            </ul>
+          </details>
         </article>
 
       </div>
